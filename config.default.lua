@@ -1,7 +1,8 @@
--- d8-custom-hud settings.
+-- d8-custom-hud-v1 settings (Tactical Ring HUD).
+-- IMPORTANT: Only run ONE d8-custom-hud version (v1, v2 or v3) on your server at a time.
 -- Day8 copies this file to config.lua on the first start: edit config.lua, not this file.
 -- An update replaces this file and keeps yours; any new setting falls back to the default here.
--- Top-level settings can also be set in day8.cfg, e.g.:  d8-custom-hud.Theme blood_red
+-- Top-level settings can also be set in day8.cfg, e.g.:  d8-custom-hud-v1.Theme blood_red
 -- Changes to ThemeMenus or Mode (vanilla menu colours) apply on server restart; HUD layout and
 -- colour changes apply immediately on resource restart.
 
@@ -102,13 +103,13 @@ Config = {
     -- Set to false to disable the keybind. (F1, F8 and Escape are reserved by Day8.)
     ToggleKey = 'F6',
 
-    -- Chat command to toggle the HUD or switch preset (e.g. /customhud, /customhud steel, /customhud reset).
+    -- Chat command to toggle the HUD or switch preset (e.g. /hudv1, /hudv1 steel, /hudv1 reset).
     -- Set to false to disable the command.
-    ToggleCommand = 'customhud',
+    ToggleCommand = 'hudv1',
 
-    -- Conflict guard: when another HUD resource (such as d8-hud or orp-hud) is running on this
-    -- server, d8-custom-hud steps aside and logs one notice instead of fighting over the HUD.
-    -- Set to false to force d8-custom-hud to run regardless.
+    -- Conflict guard: only ONE HUD resource may run at a time. When another HUD resource
+    -- (d8-hud, orp-hud, d8-custom-hud-v2 or d8-custom-hud-v3) is running on this server,
+    -- d8-custom-hud-v1 steps aside and logs one notice instead of overlapping.
     SkipWhenOtherHudRuns = true,
-    OtherHudResources = { 'd8-hud', 'orp-hud' },
+    OtherHudResources = { 'd8-hud', 'orp-hud', 'd8-custom-hud-v2', 'd8-custom-hud-v3' },
 }

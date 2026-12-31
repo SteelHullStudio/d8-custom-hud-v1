@@ -21,18 +21,18 @@ local function refreshConflict()
     local prev = conflictResource
     conflictResource = detectConflict()
     if conflictResource and conflictResource ~= prev then
-        print('[d8-custom-hud] ' .. conflictResource .. ' is already running on this server: custom HUD overlay paused. Set SkipWhenOtherHudRuns = false in config.lua to override.')
+        print('[d8-custom-hud-v1] ' .. conflictResource .. ' is already running on this server: custom HUD v1 paused. Only run one HUD version (v1, v2 or v3) at a time.')
     end
     return conflictResource
 end
 
 refreshConflict()
 
-RegisterNetEvent('d8-custom-hud:hello', function()
+RegisterNetEvent('d8-custom-hud-v1:hello', function()
     local src = source
     if not src then return end
     local conflict = refreshConflict()
-    TriggerClientEvent('d8-custom-hud:init', src, {
+    TriggerClientEvent('d8-custom-hud-v1:init', src, {
         active = (resolved.mode == 'hud') and (conflict == nil),
         conflict = conflict,
         mode = resolved.mode,
@@ -44,7 +44,7 @@ AddEventHandler('onResourceStart', function(name)
     local prev = conflictResource
     local now = refreshConflict()
     if now ~= prev then
-        TriggerClientEvent('d8-custom-hud:init', -1, {
+        TriggerClientEvent('d8-custom-hud-v1:init', -1, {
             active = (resolved.mode == 'hud') and (now == nil),
             conflict = now,
             mode = resolved.mode,
@@ -56,7 +56,7 @@ AddEventHandler('onResourceStop', function(name)
     if name == GetCurrentResourceName() then return end
     if conflictResource and name == conflictResource then
         conflictResource = nil
-        TriggerClientEvent('d8-custom-hud:init', -1, {
+        TriggerClientEvent('d8-custom-hud-v1:init', -1, {
             active = (resolved.mode == 'hud'),
             conflict = nil,
             mode = resolved.mode,

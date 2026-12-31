@@ -190,8 +190,8 @@ if cfg.allowPlayerOverrides and type(rawget(_G, 'RegisterClientSettings')) == 'f
     end
 
     safeCall('RegisterClientSettings', {
-        title = 'Custom HUD',
-        description = 'Personalise HUD theme colours, layout, scale and visible widgets.',
+        title = 'Custom HUD v1',
+        description = 'Personalise HUD v1 (Tactical Ring) colours, layout, scale and visible widgets.',
         categories = {
             {
                 id = 'appearance',
@@ -345,7 +345,7 @@ if cfg.hideInMenus and type(rawget(_G, 'IsGameMenuOpen')) == 'function' then
 end
 
 -- Server conflict & mode handshake.
-RegisterNetEvent('d8-custom-hud:init', function(info)
+RegisterNetEvent('d8-custom-hud-v1:init', function(info)
     if type(info) ~= 'table' then return end
     applyActiveState(info.active == true)
 end)
@@ -361,7 +361,7 @@ RegisterNUICallback('ready', function(_, cb)
     else
         pushVisibility()
     end
-    TriggerServerEvent('d8-custom-hud:hello')
+    TriggerServerEvent('d8-custom-hud-v1:hello')
 end)
 
 -- Toggle HUD visibility & quick preset switching.
@@ -373,11 +373,11 @@ local function toggleHud()
 end
 
 if cfg.toggleKey ~= false then
-    RegisterCommand('d8_custom_hud_toggle', function()
+    RegisterCommand('d8_custom_hud_v1_toggle', function()
         if type(rawget(_G, 'IsNuiFocused')) == 'function' and IsNuiFocused() then return end
         toggleHud()
     end, false)
-    RegisterKeyMapping('d8_custom_hud_toggle', 'Toggle Custom HUD', 'keyboard', (Config and Config.ToggleKey) or 'F6')
+    RegisterKeyMapping('d8_custom_hud_v1_toggle', 'Toggle Custom HUD v1', 'keyboard', (Config and Config.ToggleKey) or 'F6')
 end
 
 if cfg.toggleCommand ~= false then

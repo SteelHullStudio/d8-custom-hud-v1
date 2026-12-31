@@ -341,7 +341,7 @@ function D8CustomHud.ResolveConfig(cfg, strict)
     end
 
     local others = {}
-    local rawOthers = type(cfg.OtherHudResources) == 'table' and cfg.OtherHudResources or { 'd8-hud', 'orp-hud' }
+    local rawOthers = type(cfg.OtherHudResources) == 'table' and cfg.OtherHudResources or { 'd8-hud', 'orp-hud', 'd8-custom-hud-v2', 'd8-custom-hud-v3' }
     for i = 1, #rawOthers do
         if type(rawOthers[i]) == 'string' and rawOthers[i] ~= '' then
             others[#others + 1] = rawOthers[i]
@@ -365,7 +365,7 @@ function D8CustomHud.ResolveConfig(cfg, strict)
         hideInMenus = cfg.HideInMenus == true,
         allowPlayerOverrides = cfg.AllowPlayerOverrides ~= false,
         toggleKey = cfg.ToggleKey == false and false or (type(cfg.ToggleKey) == 'string' and cfg.ToggleKey or 'F6'),
-        toggleCommand = cfg.ToggleCommand == false and false or (type(cfg.ToggleCommand) == 'string' and cfg.ToggleCommand or 'customhud'),
+        toggleCommand = cfg.ToggleCommand == false and false or (type(cfg.ToggleCommand) == 'string' and cfg.ToggleCommand or 'hudv1'),
         skipWhenOtherHudRuns = cfg.SkipWhenOtherHudRuns ~= false,
         otherHudResources = others,
     }

@@ -3,7 +3,7 @@
 
   const RESOURCE = (typeof GetParentResourceName === 'function')
     ? GetParentResourceName()
-    : 'd8-custom-hud';
+    : 'd8-custom-hud-v1';
 
   const IS_BROWSER_PREVIEW = (typeof window !== 'undefined' && window.location &&
     window.location.search && window.location.search.indexOf('preview=1') !== -1);
